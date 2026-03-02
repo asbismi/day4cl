@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
 
-function App() {
+function ProfileViewer() {
+  const [user, setUser] = useState("Guest");
+
+  useEffect(() => {
+    if (user !== "Guest") {
+      console.log(`User changed to ${user}`);
+    }
+  }, [user]); 
+
+  const loginAsAlice = () => {
+    setUser("Alice");
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>Welcome, {user}!</h1>
+      <button onClick={loginAsAlice}>
+        Login as Alice
+      </button>
     </div>
   );
 }
 
-export default App;
+export default ProfileViewer;
